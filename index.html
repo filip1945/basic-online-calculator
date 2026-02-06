@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Online Kalklator</title>
+</head>
+<body>
+<div id="ramka">
+<div id="ekran"></div>
+    <div id="kopcinja">
+        <div class="kopce" onclick="pisuvanje(this)"><p class="brojka">1</p></div>
+        <div class="kopce" onclick="pisuvanje(this)"><p class="brojka">2</p></div>
+        <div class="kopce" onclick="pisuvanje(this)"><p class="brojka">3</p></div>
+        <div class="kopce" onclick="pisuvanje(this)"><p class="brojka">/</p></div>
+
+        <div class="kopce" onclick="pisuvanje(this)"><p class="brojka">4</p></div>
+        <div class="kopce" onclick="pisuvanje(this)"><p class="brojka">5</p></div>
+        <div class="kopce" onclick="pisuvanje(this)"><p class="brojka">6</p></div>
+        <div class="kopce" onclick="pisuvanje(this)"><p class="brojka">x</p></div>
+
+        <div class="kopce" onclick="pisuvanje(this)"><p class="brojka">7</p></div>
+        <div class="kopce" onclick="pisuvanje(this)"><p class="brojka">8</p></div>
+        <div class="kopce" onclick="pisuvanje(this)"><p class="brojka">9</p></div>
+        <div class="kopce" onclick="pisuvanje(this)"><p class="brojka">+</p></div>
+
+        <div class="kopce" onclick="pisuvanje(this)"><p class="brojka">0</p></div>
+        <div class="kopce" onclick="pisuvanje(this)"><p class="brojka">C</p></div>
+        <div class="kopce" onclick="pisuvanje(this)"><p class="brojka">=</p></div>
+        <div class="kopce" onclick="pisuvanje(this)"><p class="brojka">-</p></div>
+    </div>
+</div>
+<style>
+    body{
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: #2f2f2f;
+    }
+    #ramka{
+        width: 400px;
+        height: 530px;
+        background-color: lightblue;
+        border-radius: 10px;
+        display: inline;
+        justify-content: center;
+    }
+    #ekran{
+        color: white;
+        font-size: 30px;
+        width: 300px;
+        height: 70px;
+        background-color: black;
+        border-radius: 10px;
+        margin-top: 30px;
+        margin-left: 50px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    #kopcinja{
+        width: 300px;
+        height: 350px;
+        background-color: lightblue;
+        margin-top: 10px;
+        margin-left: 50px;
+
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: repeat(4, 1fr);
+        gap: 2px;
+    }
+
+    .kopce{
+        background-color: darkgrey;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 10px;
+        border: 2px solid lightblue;
+    }
+
+    .kopce p{
+        color: darkblue;
+        font-size: 30px;
+    }
+    .kopce:hover{
+        background-color: lightgrey;
+    }
+    footer{
+        position: fixed;
+        bottom: 10px;
+        color: lightgrey;
+        font-family: arial;
+    }
+
+</style>
+    <script>
+        function pisuvanje(element){
+        let vrednost = element.innerText;
+        let ekran = document.getElementById("ekran");
+        if (vrednost.trim() === "C"){
+            ekran.innerText = "";
+            return;
+        }
+        if(vrednost.trim() === "="){
+            ekran.innerText = presmetka(ekran.innerText);
+            return;
+        }
+        if (ekran.innerText === "" && vrednost.trim() === "+"){
+            return;
+        }
+            if (ekran.innerText === "" && vrednost.trim() === "x"){
+                return;
+            }
+            if (ekran.innerText === "" && vrednost.trim() === "/"){
+                return;
+            }
+            if (ekran.innerText === "" && vrednost.trim() === "0"){
+                return;
+            }
+        ekran.innerText += vrednost;
+    }
+    function presmetka(izraz){
+
+            var izraz = izraz.replaceAll("x", "*");
+            var brojki = izraz.split(/[\+\-\*\/]/).map(Number);
+            var operatori = izraz.match(/[\+\-\*\/]/g);
+        let rezultat = brojki[0];
+        for (let i = 0; i < operatori.length; i++) {
+            let op = operatori[i];
+            let br = brojki[i + 1];
+
+            switch (op) {
+                case "+":
+                    rezultat += br;
+                    break;
+                case "-":
+                    rezultat -= br;
+                    break;
+                case "*":
+                    rezultat *= br;
+                    break;
+                case "/":
+                    rezultat /= br;
+                    break;
+            }
+        }
+        return rezultat;
+    }
+</script>
+<footer>© Филип Михајлоски. Сите права се задржани. </footer>
+</body>
+</html>
